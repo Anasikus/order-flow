@@ -26,7 +26,7 @@ export function Header({ orderNumber, processedCount, totalCount, stageLabel, da
             {stageLabel}
           </span>
           <p className="text-sm text-slate-600">
-            Подобрано {processedCount} из {totalCount} позиций
+            Подобрано: {processedCount} из {totalCount}
           </p>
         </div>
       </div>
