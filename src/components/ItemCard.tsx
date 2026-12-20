@@ -1,0 +1,38 @@
+import type { MatchedItem } from '../types/matchedItem';
+import { formatMoney } from '../utils/formatMoney';
+
+interface ItemCardProps {
+  item: MatchedItem;
+}
+
+export function ItemCard({ item }: ItemCardProps) {
+  return (
+    <article className="min-w-0 rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Вы запросили</p>
+      <h3 className="mt-1 text-base font-medium leading-6 text-slate-900 [overflow-wrap:anywhere]">{item.clientName}</h3>
+      <div className="my-3 border-l-2 border-slate-300 pl-3">
+        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Мы подобрали</p>
+        <p className="mt-1 text-base font-medium leading-6 text-slate-900 [overflow-wrap:anywhere]">{item.supplierName}</p>
+        <p className="mt-1 text-xs text-slate-500">Артикул {item.supplierSku}</p>
+      </div>
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-slate-200 pt-3 text-sm">
+        <div>
+          <dt className="text-xs text-slate-500">Количество</dt>
+          <dd className="mt-1 text-slate-800">{item.quantity} {item.unit}</dd>
+        </div>
+        <div>
+          <dt className="text-xs text-slate-500">Цена за единицу</dt>
+          <dd className="mt-1 tabular-nums text-slate-800">{formatMoney(item.unitPriceKopecks)}</dd>
+        </div>
+        <div>
+          <dt className="text-xs text-slate-500">Сумма</dt>
+          <dd className="mt-1 font-semibold tabular-nums text-slate-900">{formatMoney(item.lineTotalKopecks)}</dd>
+        </div>
+        <div>
+          <dt className="text-xs text-slate-500">Срок отгрузки</dt>
+          <dd className="mt-1 break-words leading-5 text-slate-800">{item.shippingEta ?? 'Уточняется'}</dd>
+        </div>
+      </dl>
+    </article>
+  );
+}
