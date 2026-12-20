@@ -7,9 +7,11 @@ interface ItemsTableProps {
   items: Item[];
   revealedIds?: number[];
   onPendingClick?: () => void;
+  pendingActionable?: boolean;
+  raw?: boolean;
 }
 
-export function ItemsTable({ items, revealedIds, onPendingClick }: ItemsTableProps) {
+export function ItemsTable({ items, revealedIds, onPendingClick, pendingActionable = true, raw = false }: ItemsTableProps) {
   const matchedItems = items.filter(isMatchedItem);
   const pendingItems = items.filter((item) => item.status === 'pending');
 
@@ -35,8 +37,8 @@ export function ItemsTable({ items, revealedIds, onPendingClick }: ItemsTablePro
           </tr>
         </thead>
         <tbody>
-          {matchedItems.map((item) => <ItemRow key={item.id} item={item} revealed={revealedIds ? revealedIds.includes(item.id) : true} />)}
-          {pendingItems.map((item) => <PendingItem key={item.id} item={item} variant="row" onClick={onPendingClick} />)}
+          {matchedItems.map((item) => <ItemRow key={item.id} item={item} revealed={revealedIds ? revealedIds.includes(item.id) : true} raw={raw} />)}
+          {pendingItems.map((item) => <PendingItem key={item.id} item={item} variant="row" onClick={onPendingClick} actionable={pendingActionable} />)}
         </tbody>
       </table>
     </div>

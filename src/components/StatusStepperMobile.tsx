@@ -17,7 +17,7 @@ export function StatusStepperMobile({ demoState }: StatusStepperMobileProps) {
       <p className="mt-2 text-base font-semibold text-blue-700" aria-current="step">
         {currentStage.label}
       </p>
-      <div className="mt-4 grid grid-cols-5 gap-1.5" aria-hidden="true">
+      <div className="mt-4 grid grid-cols-6 gap-1.5" aria-hidden="true">
         {processingStages.map((stage, index) => (
           <span
             key={stage.id}

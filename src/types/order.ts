@@ -1,6 +1,7 @@
 export type ItemStatus = 'matched' | 'pending';
 
 export type ProcessingStage =
+  | 'draft'
   | 'received'
   | 'matching'
   | 'proposal_ready'

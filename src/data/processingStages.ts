@@ -8,6 +8,11 @@ export interface StageDefinition {
 
 export const processingStages: readonly StageDefinition[] = [
   {
+    id: 'draft',
+    label: 'Черновик',
+    nextAction: 'Проверьте список товаров и отправьте заявку.',
+  },
+  {
     id: 'received',
     label: 'Заявка получена',
     nextAction: 'Менеджер начнёт подбор товаров в течение рабочего дня.',

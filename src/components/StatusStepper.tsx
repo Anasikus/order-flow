@@ -10,7 +10,7 @@ export function StatusStepper({ demoState }: StatusStepperProps) {
 
   return (
     <nav aria-label="Этапы обработки заявки" className="hidden lg:block">
-      <ol className="grid grid-cols-5 gap-2">
+      <ol className="grid grid-cols-6 gap-2">
         {processingStages.map((stage, index) => {
           const isComplete = index < currentIndex;
           const isCurrent = index === currentIndex;

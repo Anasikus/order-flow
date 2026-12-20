@@ -24,3 +24,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-reveal { animation: none; }
 }
+
+@media print {
+  body * { visibility: hidden; }
+  .receipt-print, .receipt-print * { visibility: visible; }
+  .receipt-print { position: absolute; inset: 0 auto auto 0; width: 100%; }
+}
