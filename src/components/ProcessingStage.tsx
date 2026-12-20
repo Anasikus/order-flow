@@ -3,9 +3,10 @@ import type { ProcessingStage } from '../types/order';
 
 interface ProcessingStageProps {
   demoState: ProcessingStage;
+  message?: string;
 }
 
-export function ProcessingStage({ demoState }: ProcessingStageProps) {
+export function ProcessingStage({ demoState, message }: ProcessingStageProps) {
   const stage = processingStages[getStageIndex(demoState)];
 
   return (
@@ -15,7 +16,7 @@ export function ProcessingStage({ demoState }: ProcessingStageProps) {
       <h3 id="next-action-heading" className="mt-5 text-sm font-semibold text-slate-800">
         Что дальше
       </h3>
-      <p className="mt-1 text-sm leading-6 text-slate-700">{stage.nextAction}</p>
+      <p className="mt-1 text-sm leading-6 text-slate-700">{message ?? stage.nextAction}</p>
     </section>
   );
 }

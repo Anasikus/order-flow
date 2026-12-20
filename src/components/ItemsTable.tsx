@@ -5,9 +5,11 @@ import { PendingItem } from './PendingItem';
 
 interface ItemsTableProps {
   items: Item[];
+  revealedIds?: number[];
+  onPendingClick?: () => void;
 }
 
-export function ItemsTable({ items }: ItemsTableProps) {
+export function ItemsTable({ items, revealedIds, onPendingClick }: ItemsTableProps) {
   const matchedItems = items.filter(isMatchedItem);
   const pendingItems = items.filter((item) => item.status === 'pending');
 
@@ -33,8 +35,8 @@ export function ItemsTable({ items }: ItemsTableProps) {
           </tr>
         </thead>
         <tbody>
-          {matchedItems.map((item) => <ItemRow key={item.id} item={item} />)}
-          {pendingItems.map((item) => <PendingItem key={item.id} item={item} variant="row" />)}
+          {matchedItems.map((item) => <ItemRow key={item.id} item={item} revealed={revealedIds ? revealedIds.includes(item.id) : true} />)}
+          {pendingItems.map((item) => <PendingItem key={item.id} item={item} variant="row" onClick={onPendingClick} />)}
         </tbody>
       </table>
     </div>

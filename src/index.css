@@ -11,3 +11,16 @@ body {
   min-width: 320px;
   line-height: 1.5;
 }
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-reveal {
+  animation: reveal 500ms ease-in-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal { animation: none; }
+}
