@@ -114,9 +114,9 @@ function App() {
         <StatusStepper demoState={stage} />
         <StatusStepperMobile demoState={stage} />
       </div>
-      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
+      <div className={`mt-4 grid gap-4 ${showPayment ? 'lg:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]' : ''}`}>
         <ProcessingStage demoState={stage} message={nextMessage} />
-        <PaymentStatus status={phase === 'fulfillment' ? 'paid' : 'unpaid'} demoState={stage} />
+        {showPayment && <PaymentStatus status={phase === 'fulfillment' ? 'paid' : 'unpaid'} demoState={stage} />}
       </div>
 
       {showPayment && (
@@ -174,3 +174,4 @@ function App() {
 }
 
 export default App;
+
